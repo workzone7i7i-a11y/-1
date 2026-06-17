@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرتجعات - سنتر الجعلي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="font-sans antialiased" style="font-family: 'Cairo', sans-serif;">
+    <div class="flex h-screen bg-background overflow-hidden relative">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 right-0 z-40 w-64 bg-card border-l border-border flex flex-col h-screen transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0 sidebar-panel">
+            <div class="p-6 border-b border-border">
+                <div class="flex items-center gap-2">
+                    <img src="../logo.jpg" alt="Logo" class="w-8 h-8 object-contain" onerror="this.style.display='none'">
+                    <h1 class="text-2xl font-bold text-primary">سنتر الجعلي</h1>
+                </div>
+                <p class="text-sm text-muted-foreground mt-1">إدارة نقاط البيع</p>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+                <a href="pos.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span>نقطة البيع</span>
+                </a>
+                <a href="products.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="package" class="w-5 h-5"></i>
+                    <span>المنتجات</span>
+                </a>
+                <a href="sales.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                    <span>المبيعات والفواتير</span>
+                </a>
+                <a href="returns.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors bg-primary text-primary-foreground">
+                    <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                    <span>المرتجعات</span>
+                </a>
+                <a href="appointments.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    <span>المواعيد</span>
+                </a>
+                <a href="inventory.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="warehouse" class="w-5 h-5"></i>
+                    <span>المخزون</span>
+                </a>
+                <a href="purchases.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span>المشتريات</span>
+                </a>
+                <a href="employees.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span>الموظفين</span>
+                </a>
+                <a href="reports.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    <span>التقارير</span>
+                </a>
+                <a href="settings.html" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-foreground hover:bg-secondary">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-border">
+                <div class="flex items-center gap-3 px-4 py-3 mb-2">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                        <span class="text-primary font-bold">أ</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">أحمد الجعلي</p>
+                        <p class="text-xs text-muted-foreground">المدير</p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-100 transition-colors" style="color: #dc2626;">
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                    <span style="color: #dc2626;">تسجيل خروج</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 z-30 bg-black/50 hidden md:hidden" onclick="closeSidebar()"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="h-16 border-b border-border bg-card px-4 md:px-6 flex items-center justify-between">
+                <div class="flex items-center gap-4 flex-1">
+                <button id="menu-toggle" class="md:hidden p-2 rounded-md hover:bg-secondary transition-colors ml-2" onclick="toggleSidebar()">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                    <div class="relative w-full max-w-md">
+                        <i data-lucide="search" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+                        <input type="search" placeholder="ابحث..." class="w-full pr-10 px-3 py-2 border border-input rounded-md bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring" id="global-search">
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="theme-toggle" class="p-2 rounded-md hover:bg-secondary transition-colors">
+                        <i data-lucide="moon" class="w-5 h-5"></i>
+                    </button>
+                    <div class="text-right">
+                        <p class="text-sm font-medium" id="current-date"></p>
+                        <p class="text-xs text-muted-foreground" id="current-time"></p>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-3 md:p-6">
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h1 class="text-3xl font-bold">إدارة المرتجعات</h1>
+                            <p class="text-muted-foreground mt-1">معالجة المرتجعات وإرجاع المبالغ</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="exportReturnsToExcel()" class="px-4 py-2 border border-border rounded-md hover:bg-secondary transition-colors flex items-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                تصدير إلى Excel
+                            </button>
+                            <button onclick="openAddReturnModal()" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all flex items-center gap-3 shadow-lg hover:shadow-xl transform hover:scale-105">
+                                <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+                                <span class="font-bold text-lg">عمل مرتجع جديد</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-card border border-border rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-sm font-medium text-muted-foreground">إجمالي المرتجعات</h3>
+                                <i data-lucide="rotate-ccw" class="w-5 h-5 text-muted-foreground"></i>
+                            </div>
+                            <div class="text-2xl font-bold" id="total-returns">٠</div>
+                            <p class="text-xs text-muted-foreground mt-1">هذا الشهر</p>
+                        </div>
+
+                        <div class="bg-card border border-border rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-sm font-medium text-muted-foreground">قيمة المرتجعات</h3>
+                                <i data-lucide="alert-circle" class="w-5 h-5 text-muted-foreground"></i>
+                            </div>
+                            <div class="text-2xl font-bold" id="returns-value">٠ EGP</div>
+                            <p class="text-xs text-muted-foreground mt-1">المبالغ المرتجعة</p>
+                        </div>
+
+                        <div class="bg-card border border-border rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-sm font-medium text-muted-foreground">معدل الإرجاع</h3>
+                                <i data-lucide="alert-circle" class="w-5 h-5 text-muted-foreground"></i>
+                            </div>
+                            <div class="text-2xl font-bold" id="return-rate">٠%</div>
+                            <p class="text-xs text-muted-foreground mt-1">من إجمالي المبيعات</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-card border border-border rounded-lg">
+                        <div class="p-6 border-b border-border">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <h2 class="text-lg font-semibold">سجل المرتجعات (<span id="returns-count">0</span>)</h2>
+                                <div class="relative w-72">
+                                    <i data-lucide="search" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+                                    <input type="search" placeholder="ابحث..." class="w-full pr-10 px-3 py-2 border border-input rounded-md bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring" id="returns-search" oninput="filterReturns()">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div id="returns-table-container">
+                                <div class="text-center py-12 text-muted-foreground">
+                                    <i data-lucide="rotate-ccw" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+                                    <p>لا توجد مرتجعات</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Return Modal -->
+    <div id="return-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-card border border-border rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-border flex items-center justify-between">
+                <h2 class="text-xl font-bold">إضافة مرتجع جديد</h2>
+                <button onclick="closeReturnModal()" class="p-2 hover:bg-secondary rounded">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="return-form" onsubmit="saveReturn(event)" class="p-6 space-y-4">
+                <div class="space-y-2">
+                    <label class="text-sm font-medium">رقم الفاتورة *</label>
+                    <input type="text" id="return-invoice-id" required placeholder="اكتب رقم الفاتورة بنفسك" class="w-full px-3 py-2 border border-input rounded-md bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-medium">اسم المنتج *</label>
+                    <input type="text" id="return-product" required placeholder="اكتب اسم المنتج" class="w-full px-3 py-2 border border-input rounded-md bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium">الكمية *</label>
+                        <input type="number" id="return-quantity" required min="1" class="w-full px-3 py-2 border border-input rounded-md bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium">المبلغ (EGP) *</label>
+                        <input type="number" id="return-amount" required step="0.01" class="w-full px-3 py-2 border border-input rounded-md bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-medium">الحالة</label>
+                    <select id="return-status" class="w-full px-3 py-2 border border-input rounded-md bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+                        <option value="قيد المعالجة">قيد المعالجة</option>
+                        <option value="مكتمل">مكتمل</option>
+                    </select>
+                </div>
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4" style="color: hsl(var(--primary-foreground));"></i>
+                        <span>حفظ</span>
+                    </button>
+                    <button type="button" onclick="closeReturnModal()" class="px-4 py-2 border border-border rounded-md hover:bg-secondary transition-colors">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        if (sessionStorage.getItem('isAuthenticated') !== 'true') {
+            window.location.href = '../login.html';
+        }
+    </script>
+    <script src="../js/data-storage.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/pages/returns.js"></script>
+    <script>
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            sessionStorage.removeItem('isAuthenticated');
+            window.location.href = '../login.html';
+        });
+    </script>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar-panel');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isOpen = !sidebar.classList.contains('translate-x-full');
+            if (isOpen) {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            }
+        }
+        function closeSidebar() {
+            const sidebar = document.querySelector('.sidebar-panel');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+        }
+        // On desktop, always show sidebar
+        function handleResize() {
+            if (window.innerWidth >= 768) {
+                const sidebar = document.querySelector('.sidebar-panel');
+                const overlay = document.getElementById('sidebar-overlay');
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+        window.addEventListener('resize', handleResize);
+        // On mobile, start hidden
+        if (window.innerWidth < 768) {
+            const sidebar = document.querySelector('.sidebar-panel');
+            if (sidebar) sidebar.classList.add('translate-x-full');
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+

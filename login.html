@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - نظام المتجر</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-md p-8">
+        <div class="bg-card border border-border rounded-lg p-8 shadow-lg">
+            <div class="text-center mb-8">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <img src="logo.jpg" alt="Logo" class="w-8 h-8 object-contain" onerror="this.style.display='none'">
+                    <h1 class="text-2xl font-bold text-primary">سنتر الجعلي</h1>
+                </div>
+                <h2 class="text-xl font-semibold mb-2">تسجيل الدخول</h2>
+                <p class="text-sm text-muted-foreground">أدخل كلمة المرور للوصول إلى النظام</p>
+            </div>
+
+            <form id="loginForm" class="space-y-6">
+                <div class="space-y-2">
+                    <label for="password" class="text-sm font-medium">كلمة المرور</label>
+                    <div class="relative">
+                        <i data-lucide="lock" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            placeholder="أدخل كلمة المرور" 
+                            class="w-full pr-10 px-3 py-2 border border-input rounded-md bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                            required
+                            autofocus
+                        />
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="hidden text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-md p-3">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                        <span>كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.</span>
+                    </div>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full px-4 py-2 bg-primary text-primary-foreground rounded-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2 font-medium"
+                >
+                    <i data-lucide="log-in" class="w-5 h-5"></i>
+                    تسجيل الدخول
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-xs text-muted-foreground">
+                    كلمة المرور الافتراضية للمدير: <span class="font-mono">12345</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        // Check if already logged in
+        if (sessionStorage.getItem('isAuthenticated') === 'true') {
+            window.location.href = '../index.html';
+        }
+
+        // Handle form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Check password (manager password: 12345)
+            if (password === '12345') {
+                // Set authentication
+                sessionStorage.setItem('isAuthenticated', 'true');
+                sessionStorage.setItem('userRole', 'manager');
+                sessionStorage.setItem('userName', 'أحمد الجعلي');
+                
+                // Redirect to main app
+                window.location.href = '../index.html';
+            } else {
+                // Show error
+                errorMessage.classList.remove('hidden');
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+                
+                // Reinitialize icons
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+                
+                // Hide error after 5 seconds
+                setTimeout(() => {
+                    errorMessage.classList.add('hidden');
+                    if (typeof lucide !== 'undefined') {
+                        lucide.createIcons();
+                    }
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
+

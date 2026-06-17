@@ -1,0 +1,15 @@
+{
+  "name": "clothing-store-website",
+  "version": "1.0.0",
+  "description": "Clothing store management website - Static HTML/CSS/JavaScript",
+  "scripts": {
+    "serve": "npx http-server . -p 3000 -o"
+  },
+  "keywords": [
+    "clothing-store",
+    "pos",
+    "inventory-management"
+  ],
+  "author": "",
+  "license": "MIT"
+  }
